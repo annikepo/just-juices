@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Juices</title>
+  <link rel="stylesheet" href="styles/normalize.css" />
+  <link rel="stylesheet" href="styles/index.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body data-flavor="banana">
+  <!-- Radial Background & Giant Kinetic Typography -->
+  <div class="bg-glow" id="bgGlow"></div>
+  <div class="bg-marquee-viewport">
+  <div class="bg-marquee-track" id="bgMarqueeTrack">
+    <span>BANANA</span>
+    <span>CHERRY</span>
+    <span>MANGO</span>
+    <span>BLUEBERRY</span>
+  </div>
+</div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="logo">Juices</div>
+    <nav>
+  <a href="#flavors" id="navFlavors">Flavors</a>
+  <a href="#ingredients" id="navIngredients">Ingredients</a>
+  <a href="#about" id="navAbout">About</a>
+
+  </nav>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main class="stage" id="mainStage">
+    <!-- Left Column: Badge, Title, Description, Nutrition Tags & CTA -->
+    <section class="info-left" id="infoLeft">
+      <div class="badge" id="flavorBadge">01 / 04 • CLASSIC ENERGY</div>
+      <h1 id="flavorTitle">Banana Cream<br />&amp; Vanilla</h1>
+      <p id="flavorDesc">Velvety ripe Cavendish bananas blended with Madagascar vanilla bean, organic oat milk, and a touch of raw honey.</p>
+      
+      <div class="nutrition-pills" id="nutritionPills">
+        <span>240 kcal</span>
+        <span>Potassium Rich</span>
+        <span>6g Plant Protein</span>
+      </div>
+
+      <button class="cta-btn" id="orderBtn">
+        <span>Order Now</span>
+        <span class="price" id="flavorPrice">$7.50</span>
+        <span class="arrow">→</span>
+      </button>
+    </section>
+
+    <!-- Center Column: Cup & Floating Parallax Fruit -->
+   <section class="hero-center" id="heroStage">
+      <div class="ingredients-layer back" id="ingredientsBack"></div>
+      <div class="cup-stage" id="cupStage">
+        <div class="cup-slot active" id="cupSlotA">
+          <img src="src/assets/cup-banana.png" alt="Smoothie Cup" />
+        </div>
+        <div class="cup-slot waiting-right" id="cupSlotB">
+          <img src="src/assets/cup-cherry.png" alt="Smoothie Cup" />
+        </div>
+      </div>
+      <div class="ingredients-layer front" id="ingredientsFront"></div>
+    </section>
+
+    <!-- Right Column: Tagline, Labeled Thumbnails & Key Hint -->
+    <section class="info-right">
+      <div class="tagline-box">
+        <p class="tagline">Blended Fresh, Poured Cold</p>
+        <p class="sub-tagline">Whole fruit, no syrups, no shortcuts. Spun to order and served ice-cold.</p>
+      </div>
+
+      <div class="switcher-group">
+        <div class="switcher" id="flavorSwitcher">
+          <button class="thumb active" data-target="banana">
+            <img src="src/assets/cup-banana.png" alt="Banana" />
+            <span>Banana</span>
+          </button>
+          <button class="thumb" data-target="cherry">
+            <img src="src/assets/cup-cherry.png" alt="Cherry" />
+            <span>Cherry</span>
+          </button>
+          <button class="thumb" data-target="mango">
+            <img src="src/assets/cup-mango.png" alt="Mango" />
+            <span>Mango</span>
+          </button>
+          <button class="thumb" data-target="blueberry">
+            <img src="src/assets/cup-blueberry.png" alt="Blueberry" />
+            <span>Blueberry</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Backdrop Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Info Modal (Flavors / Ingredients / About) -->
+  <div class="glass-modal" id="infoModal">
+    <button class="close-btn" id="closeModal">✕</button>
+    <div id="modalContent"></div>
+  </div>
+
+  <!-- Slide-Over Order Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="close-btn" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Place Order</button>
+    </div>
+  </aside>
+
+   <script src="scripts/parallax-fruit.js"></script>
+  <script src="scripts/index.js"></script>
+  <script src="scripts/modals-cart.js"></script>
+</body>
+</html>
